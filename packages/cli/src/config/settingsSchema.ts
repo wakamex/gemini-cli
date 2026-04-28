@@ -416,8 +416,18 @@ const SETTINGS_SCHEMA = {
             description: `Minimum retention period (safety limit, defaults to "${DEFAULT_MIN_RETENTION}")`,
             showInDialog: false,
           },
+          saveHistory: {
+            type: 'boolean',
+            label: 'Save Chat History',
+            category: 'General',
+            requiresRestart: true,
+            default: true as boolean,
+            description:
+              'Save chat sessions to disk. Set to false to disable session recording. Can also be set via GEMINI_SESSION_SAVE_ENABLED environment variable.',
+            showInDialog: true,
+          },
         },
-        description: 'Settings for automatic session cleanup.',
+        description: 'Settings for session history and automatic cleanup.',
       },
       topicUpdateNarration: {
         type: 'boolean',
