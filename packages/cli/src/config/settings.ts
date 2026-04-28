@@ -192,6 +192,9 @@ export interface SessionRetentionSettings {
 
   /** Minimum retention period (safety limit, defaults to "1d") */
   minRetention?: string;
+
+  /** Whether to save chat history to disk. Defaults to true. Can be overridden with GEMINI_SESSION_SAVE_ENABLED=false */
+  saveHistory?: boolean;
 }
 
 export interface SettingsError {

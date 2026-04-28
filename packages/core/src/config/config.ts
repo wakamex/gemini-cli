@@ -720,6 +720,7 @@ export interface ConfigParameters {
   experimentalAgentHistorySummarization?: boolean;
   memoryBoundaryMarkers?: string[];
   topicUpdateNarration?: boolean;
+  sessionSaveEnabled?: boolean;
 
   disableLLMCorrection?: boolean;
   plan?: boolean;
@@ -816,6 +817,7 @@ export class Config implements McpContext, AgentLoopContext {
   private fileDiscoveryService: FileDiscoveryService | null = null;
   private gitService: GitService | undefined = undefined;
   private readonly checkpointing: boolean;
+  private readonly sessionSaveEnabled: boolean;
   private readonly proxy: string | undefined;
   private readonly cwd: string;
   private readonly bugCommand: BugCommandSettings | undefined;
@@ -1108,6 +1110,7 @@ export class Config implements McpContext, AgentLoopContext {
       customIgnoreFilePaths: params.fileFiltering?.customIgnoreFilePaths ?? [],
     };
     this.checkpointing = params.checkpointing ?? false;
+    this.sessionSaveEnabled = params.sessionSaveEnabled ?? true;
     this.proxy = params.proxy;
     this.cwd = params.cwd ?? process.cwd();
     this.fileDiscoveryService = params.fileDiscoveryService ?? null;
@@ -2882,6 +2885,10 @@ export class Config implements McpContext, AgentLoopContext {
 
   getCheckpointingEnabled(): boolean {
     return this.checkpointing;
+  }
+
+  getSessionSaveEnabled(): boolean {
+    return this.sessionSaveEnabled;
   }
 
   getProxy(): string | undefined {

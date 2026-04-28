@@ -97,6 +97,7 @@ describe('ChatRecordingService', () => {
       getWorkspaceContext: vi.fn().mockReturnValue({
         getDirectories: vi.fn().mockReturnValue([]),
       }),
+      getSessionSaveEnabled: vi.fn().mockReturnValue(true),
       getToolRegistry: vi.fn().mockReturnValue({
         getTool: vi.fn().mockReturnValue({
           displayName: 'Test Tool',
@@ -138,6 +139,20 @@ describe('ChatRecordingService', () => {
       const files = fs.readdirSync(chatsDir);
       expect(files.length).toBeGreaterThan(0);
       expect(files[0]).toMatch(/^session-.*-test-ses\.jsonl$/);
+    });
+
+    it('should not create session files when session save is disabled', async () => {
+      vi.mocked(mockConfig.getSessionSaveEnabled).mockReturnValue(false);
+
+      await chatRecordingService.initialize();
+      chatRecordingService.recordMessage({
+        type: 'user',
+        content: 'ping',
+        model: 'm',
+      });
+
+      const chatsDir = path.join(testTempDir, 'chats');
+      expect(fs.existsSync(chatsDir)).toBe(false);
     });
 
     it('should include the conversation kind when specified', async () => {

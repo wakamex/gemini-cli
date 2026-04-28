@@ -321,6 +321,9 @@ export class ChatRecordingService {
     kind?: 'main' | 'subagent',
   ): Promise<void> {
     try {
+      if (!this.context.config.getSessionSaveEnabled()) {
+        return;
+      }
       this.kind = kind;
       if (resumedSessionData) {
         this.conversationFile = resumedSessionData.filePath;

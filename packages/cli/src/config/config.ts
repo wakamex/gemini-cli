@@ -23,6 +23,7 @@ import {
   DEFAULT_MEMORY_FILE_FILTERING_OPTIONS,
   FileDiscoveryService,
   resolveTelemetrySettings,
+  parseBooleanEnvFlag,
   FatalConfigError,
   getErrorMessage,
   getPty,
@@ -942,6 +943,11 @@ export async function loadCliConfig(
     enabled: !!profileSelector,
   };
 
+  const sessionSaveEnabled =
+    parseBooleanEnvFlag(process.env['GEMINI_SESSION_SAVE_ENABLED']) ??
+    settings.general?.sessionRetention?.saveHistory ??
+    true;
+
   return new Config({
     acpMode: isAcpMode,
     clientName,
@@ -1006,6 +1012,7 @@ export async function loadCliConfig(
       screenReader,
     },
     telemetry: telemetrySettings,
+    sessionSaveEnabled,
     usageStatisticsEnabled: settings.privacy?.usageStatisticsEnabled,
     fileFiltering,
     checkpointing: settings.general?.checkpointing?.enabled,
